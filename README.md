@@ -2,7 +2,7 @@
 
 A self-hostable career management platform for job seekers, built as an engineering portfolio project.
 
-**Status: Phase 2 — development foundation.** The application has a service health screen, backend metadata API, database configuration and automated test/CI scaffolding. Job tracking, authentication, resume comparison and reminders are future milestones; do not enter private career data into this prototype.
+**Status: Phase 2 — development foundation.** The application has a service health screen, backend metadata API, session-based account registration and login, and a protected starter workspace. Job tracking, resume comparison and reminders are future milestones; do not enter private career data into this prototype.
 
 ## Architecture
 React + TypeScript -> Spring Boot REST API -> PostgreSQL. Flyway manages schema changes. Docker Compose runs the local services together.
