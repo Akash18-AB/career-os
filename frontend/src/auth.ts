@@ -23,6 +23,11 @@ async function getCsrfToken(): Promise<CsrfResponse> {
   return response.json();
 }
 
+export async function getCsrfHeaders(): Promise<Record<string, string>> {
+  const csrf = await getCsrfToken();
+  return { [csrf.headerName]: csrf.token };
+}
+
 export async function register(
   email: string,
   password: string

@@ -2,12 +2,12 @@
 
 A self-hostable career management platform for job seekers, built as an engineering portfolio project.
 
-**Status: Phase 2 — development foundation.** The application has a service health screen, backend metadata API, session-based account registration and login, and a protected starter workspace. Job tracking, resume comparison and reminders are future milestones; do not enter private career data into this prototype.
+**Status: Phase 3 — hybrid career dashboard.** CareerOS includes session-based registration/login, a protected dashboard with real application statistics, and private job-application management with a Kanban board and list view. Resume tools, job discovery, interview scheduling, analytics, OPT tracking and AI assistance are future milestones; no AI provider is configured. This remains a local-development prototype, not a production service.
 
 ## Architecture
 React + TypeScript -> Spring Boot REST API -> PostgreSQL. Flyway manages schema changes. Docker Compose runs the local services together.
 
-Read [Phase 1 requirements](docs/product/phase-1.md) and [Phase 2 engineering decisions](docs/architecture/phase-2.md).
+Read [Phase 1 requirements](docs/product/phase-1.md), [Phase 2 engineering decisions](docs/architecture/phase-2.md), [Phase 3 architecture and API](docs/architecture/phase-3.md), and [verification results](docs/architecture/verification.md).
 
 ## Quick start (Mac, Linux or compatible shell)
 

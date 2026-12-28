@@ -28,3 +28,18 @@ No personal data or credentials are included. Test DB and processes were tempora
 | Browser smoke check | PASS: registration validation is announced accessibly; mobile layout at 390px has no horizontal overflow |
 
 These checks use the current local workspace. The backend auth tests use MVC/security test configuration and do not modify database volumes.
+
+## Phase 3 — Hybrid career dashboard
+
+| Check | Result |
+|---|---|
+| Backend Maven tests (Java 21, PostgreSQL 17) | PASS: 28 tests, including 8 real-PostgreSQL application-listing regression tests for null/empty filters, matching/non-matching search, company/status/combined filters, ownership, sort order, and the authenticated HTTP route |
+| Frontend Vitest | PASS: 11 tests across 3 files, including auth, health, and application API integration |
+| TypeScript and Vite production build | PASS |
+| PostgreSQL migration and live API integration | PASS: Flyway V3 applied to a new PostgreSQL 17 container backed only by tmpfs; 20 live checks covered session/CSRF access, CRUD, filters, status history, dashboard data, and cross-account isolation |
+| Browser workflow | PASS: desktop 1440px and mobile 390px checks; registration, session restoration after refresh, application create/edit/status changes, Kanban and list views, filtering, dashboard metrics, light/dark theme, AI unavailable state, mobile navigation, logout, and responsive form layout |
+| Mobile layout (390px) | PASS: overview, applications, registration screen, and application form have no page-level horizontal overflow; the Kanban board scrolls within its own viewport (1030px content in a 362px container) |
+| `git diff --check` | PASS |
+| Existing Docker Compose database/volume | Not modified; integration testing used a separate temporary database container |
+
+These are local verification results, not evidence of production readiness. No AI provider or external services were configured. The PostgreSQL test container and application test data were temporary; the existing Compose database and volume were left untouched.
