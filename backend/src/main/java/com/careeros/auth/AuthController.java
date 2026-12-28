@@ -6,8 +6,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.Map;
@@ -18,9 +20,14 @@ import java.util.UUID;
 public class AuthController {
 
     private final RegistrationService registrationService;
+    private final UserRepository userRepository;
 
-    public AuthController(RegistrationService registrationService) {
+    public AuthController(
+            RegistrationService registrationService,
+            UserRepository userRepository) {
+
         this.registrationService = registrationService;
+        this.userRepository = userRepository;
     }
 
     @GetMapping("/csrf")
@@ -41,6 +48,22 @@ public class AuthController {
             request.password()
         );
 
+        return toResponse(user);
+    }
+
+    @GetMapping("/me")
+    public UserResponse currentUser(Authentication authentication) {
+
+        UserAccount user = userRepository
+                .findByEmail(authentication.getName())
+                .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Account not found"
+                ));
+
+        return toResponse(user);
+    }
+
+    private UserResponse toResponse(UserAccount user) {
         return new UserResponse(
             user.getId(),
             user.getEmail(),
