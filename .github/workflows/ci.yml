@@ -42,6 +42,7 @@ jobs:
       - run: ./scripts/setup-local.sh
       - run: docker compose up -d --build --wait --wait-timeout 180
       - run: ./scripts/smoke-test.sh
+      - run: ./scripts/auth-test.sh
       - if: failure()
         run: docker compose logs --no-color
       - if: always()
